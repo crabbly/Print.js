@@ -1,4 +1,4 @@
-import { addFooter, addHeader, collectStyles } from './functions'
+import { addFooter, addHeader, collectStyles, toArray } from './functions'
 import type { PrintModule, PrintParams } from './params'
 import Print from './print'
 
@@ -32,11 +32,12 @@ const Html: PrintModule = {
 function cloneElement<T extends Node>(element: T, params: PrintParams): T {
   // Clone the main node (if not already inside the recursion process)
   const clone = element.cloneNode() as T
+  const ignoreElements = toArray(params.ignoreElements)
 
   // Loop over and process the children elements / nodes (including text nodes)
   for (const child of Array.from(element.childNodes)) {
-    // Check if we are skipping the current element. Text nodes have no id and are never skipped.
-    if (params.ignoreElements.indexOf((child as unknown as Element).id) !== -1) continue
+    // Check if we are skipping the current element
+    if (isHtmlElement(child) && child.id && ignoreElements.includes(child.id)) continue
 
     // Clone the child element and attach it to the cloned parent node
     clone.appendChild(cloneElement(child, params))

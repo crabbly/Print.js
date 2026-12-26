@@ -52,6 +52,13 @@ describe('Html', () => {
     expect(params.printableElement!.innerHTML).toBe('<div><p>C</p></div>')
   })
 
+  it('accepts the id of a single ignored element', () => {
+    document.body.innerHTML = '<div id="test"><p id="a">A</p><p id="ab">AB</p><p>C</p>D</div>'
+    const params = createParams({ printable: 'test', scanStyles: false, ignoreElements: 'ab' })
+    Html.print(params, createFrame())
+    expect(params.printableElement!.innerHTML).toBe('<p id="a">A</p><p>C</p>D')
+  })
+
   it('copies the selected option', () => {
     document.body.innerHTML = '<div id="test"><select><option value="1">1</option><option value="2">2</option></select>'
     document.querySelector('select')!.value = '2'

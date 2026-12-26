@@ -1,5 +1,7 @@
+import type { PrintParams } from '../types'
+
 const Modal = {
-  show(params) {
+  show(params: Pick<PrintParams, 'modalMessage'>): void {
     // Build modal
     const modalStyle =
       'font-family:sans-serif; ' +
@@ -44,19 +46,13 @@ const Modal = {
     printModal.appendChild(contentDiv)
 
     // Append print modal element to document body
-    document.getElementsByTagName('body')[0].appendChild(printModal)
+    document.body.appendChild(printModal)
 
     // Add event listener to close button
-    document.getElementById('printClose').addEventListener('click', function () {
-      Modal.close()
-    })
+    closeButton.addEventListener('click', () => Modal.close())
   },
-  close() {
-    const printModal = document.getElementById('printJS-Modal')
-
-    if (printModal) {
-      printModal.parentNode.removeChild(printModal)
-    }
+  close(): void {
+    document.getElementById('printJS-Modal')?.remove()
   }
 }
 

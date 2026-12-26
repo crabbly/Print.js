@@ -4,33 +4,38 @@
   "description": "A tiny javascript library to help printing from the web.",
   "version": "1.6.0",
   "main": "dist/print.js",
+  "module": "dist/print.mjs",
   "types": "src/index.d.ts",
+  "style": "dist/print.css",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./dist/print.mjs",
+      "default": "./dist/print.js"
+    },
+    "./dist/print": "./dist/print.js",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
   "repository": "https://github.com/crabbly/Print.js",
   "license": "MIT",
   "packageManager": "bun@1.5.0",
   "devDependencies": {
-    "@babel/core": "7.11.6",
-    "@babel/preset-env": "7.11.5",
     "@types/bun": "1.5.0",
-    "babel-loader": "8.1.0",
-    "css-loader": "4.2.2",
-    "happy-dom": "21.0.4",
-    "mini-css-extract-plugin": "0.11.0",
-    "optimize-css-assets-webpack-plugin": "5.0.4",
-    "terser-webpack-plugin": "4.1.0",
-    "webpack": "4.44.1",
-    "webpack-cli": "3.3.12",
-    "webpack-dev-server": "3.11.0"
+    "happy-dom": "21.0.4"
   },
   "scripts": {
+    "build": "bun build.ts",
+    "start": "bun serve.ts",
     "test": "bun test",
-    "dev": "webpack --mode development --progress --hide-modules --devtool source-map",
-    "watch": "webpack --mode development --watch --progress --hide-modules",
-    "production": "webpack --mode production --progress --hide-modules",
     "coverage": "bun test --coverage",
-    "start": "webpack-dev-server --public http://localhost:8080/test/manual --open",
     "lint": "bun lint && bun fmt --check",
-    "format": "bun lint --fix && bun fmt"
+    "format": "bun lint --fix && bun fmt",
+    "prepack": "bun run build"
   },
   "author": "Rodrigo Vieira <rodrigo@crabbly.com>",
   "keywords": [

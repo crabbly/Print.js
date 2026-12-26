@@ -37,7 +37,7 @@ module.exports = {
       //   exclude: /node_modules|\.spec\.js$/
       // },
       {
-        test: /\.scss$/,
+        test: /\.css$/,
         use: [
           {
             loader: MiniCssExtractPlugin.loader,
@@ -47,12 +47,6 @@ module.exports = {
           },
           {
             loader: 'css-loader',
-            options: {
-              sourceMap: true
-            }
-          },
-          {
-            loader: 'sass-loader',
             options: {
               sourceMap: true
             }

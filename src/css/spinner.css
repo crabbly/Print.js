@@ -5,7 +5,7 @@
   display: inline-block;
   width: 25px;
   height: 25px;
-	border: 2px solid $primary;
+  border: 2px solid hsl(209, 96%, 36%);
   border-radius: 50%;
   animation: spin 0.75s infinite linear;
 }
@@ -25,12 +25,14 @@
 .printSpinner, .printSpinner::before, .printSpinner::after {
   display: inline-block;
   border-color: transparent;
-  border-top-color: $primary;
+  border-top-color: hsl(209, 96%, 36%);
   animation-duration: 1.2s;
 }
+
 .printSpinner::before {
   transform: rotate(120deg);
 }
+
 .printSpinner::after {
   transform: rotate(240deg);
 }

@@ -1,8 +1,6 @@
 # Print.js
 
-[![Build Status](https://travis-ci.org/crabbly/Print.js.svg?branch=master)](https://travis-ci.org/crabbly/Print.js)
 [![Software License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat)](LICENSE)
-[![Standard - JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](http://standardjs.com/)
 [![npm](https://img.shields.io/npm/v/print-js.svg)](https://www.npmjs.com/package/print-js)
 
 A tiny javascript library to help printing from the web.
@@ -25,20 +23,36 @@ To install via yarn:
 yarn add print-js
 ```
 
+To install via Bun:
+
+```bash
+bun add print-js
+```
+
 Import the library into your project:
 
 ```js
 import printJS from 'print-js'
 ```
 
+or load it with a script tag, which defines `window.printJS`:
+
+```html
+<link rel="stylesheet" href="dist/print.css">
+<script src="dist/print.js"></script>
+```
+
+The package includes TypeScript types.
+
+## Browser support
+
+The library is built for browsers that support ES2020. Internet Explorer is not supported.
+
 ## Documentation
 
 You can find documentation at [printjs.crabbly.com](http://printjs.crabbly.com/#documentation).
 
 ## Contributing to Print.js
-
-[![devDependencies Status](https://david-dm.org/crabbly/print.js/dev-status.svg)](https://david-dm.org/crabbly/print.js?type=dev)
-[![dependencies Status](https://david-dm.org/crabbly/print.js/status.svg)](https://david-dm.org/crabbly/print.js)
 
 Contributions to Print.js are greatly welcomed and encouraged.
 
@@ -68,30 +82,47 @@ Please make your commits in logical sections with clear commit messages.
 
 ##### Setting up a dev environment
 
+The library is written in TypeScript. [Bun](https://bun.com) 1.5 or later builds, tests, type checks, lints and formats it.
+
 ```bash
-npm install
-npm run watch
+bun install
+bun run build
 ```
+
+The build writes these files to `dist`:
+
+| File                        | Contents                                          |
+| --------------------------- | ------------------------------------------------- |
+| `print.js`                  | UMD bundle for script tags, `require()` and AMD   |
+| `print.mjs`                 | ES module                                         |
+| `print.css`                 | Styles of the loading modal                       |
+| `print.d.ts`, `print.d.mts` | Type declarations for `require()` and `import`    |
 
 ##### Tests
 
-The library is written following the [Javascript Standard](https://standardjs.com) code style. When running tests, we will also test for any style issues or warnings.
-
-Automated tests are written using the [Jasmine](https://jasmine.github.io) framework and [Karma](https://karma-runner.github.io) runner.
-
-To run the automated tests:
+To run the unit tests, or run them with a coverage report:
 
 ```bash
-npm run test
+bun run test
+bun run coverage
 ```
+
+To check types, code style and formatting:
+
+```bash
+bun run typecheck
+bun run lint
+```
+
+`bun run format` fixes most style issues.
 
 To manually test the library features:
 
 ```bash
-npm start
+bun run start
 ```
 
-This will serve `test\manual\test.html` and open `http://localhost:8080/test/manual` in your default browser.
+This serves `test/manual/index.html` at `http://localhost:8080/test/manual/` and rebuilds the library when a source file changes.
 
 ## License
 

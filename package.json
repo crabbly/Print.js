@@ -33,6 +33,7 @@
     "start": "bun serve.ts",
     "test": "bun test",
     "coverage": "bun test --coverage",
+    "typecheck": "bun check",
     "lint": "bun lint && bun fmt --check",
     "format": "bun lint --fix && bun fmt",
     "prepack": "bun run build"

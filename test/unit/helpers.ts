@@ -1,5 +1,7 @@
+import type { PrintParams } from '../../src/js/params'
+
 // Print job parameters as the init module hands them to the print modules
-export function createParams(overrides = {}) {
+export function createParams(overrides: Partial<PrintParams> = {}): PrintParams {
   return {
     printable: null,
     fallbackPrintable: null,
@@ -43,7 +45,7 @@ export function createParams(overrides = {}) {
   }
 }
 
-export function createFrame(id = 'printJS') {
+export function createFrame(id = 'printJS'): HTMLIFrameElement {
   const frame = document.createElement('iframe')
   frame.id = id
   frame.srcdoc = '<html><head></head><body></body></html>'

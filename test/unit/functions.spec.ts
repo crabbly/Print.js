@@ -48,7 +48,7 @@ describe('isRawHTML()', () => {
 })
 
 describe('addHeader() and addFooter()', () => {
-  let element
+  let element: HTMLElement
 
   beforeEach(() => {
     element = document.createElement('div')
@@ -71,7 +71,7 @@ describe('addHeader() and addFooter()', () => {
 })
 
 describe('collectStyles()', () => {
-  let element
+  let element: HTMLElement
 
   beforeEach(() => {
     element = document.createElement('div')

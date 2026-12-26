@@ -1,10 +1,11 @@
-import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, it, type Mock, mock, spyOn } from 'bun:test'
 import Html from '../../src/js/html'
+import type { PrintModule } from '../../src/js/params'
 import Print from '../../src/js/print'
 import { createFrame, createParams } from './helpers'
 
 describe('Html', () => {
-  let send
+  let send: Mock<PrintModule['print']>
 
   beforeEach(() => {
     send = spyOn(Print, 'send').mockImplementation(() => {})
@@ -32,7 +33,7 @@ describe('Html', () => {
     const frame = createFrame()
     Html.print(params, frame)
     expect(params.printableElement).not.toBe(document.getElementById('test'))
-    expect(params.printableElement.outerHTML).toBe('<div id="test"><p>One</p>Two</div>')
+    expect(params.printableElement!.outerHTML).toBe('<div id="test"><p>One</p>Two</div>')
     expect(send).toHaveBeenCalledWith(params, frame)
   })
 
@@ -41,29 +42,29 @@ describe('Html', () => {
     element.textContent = 'Hello'
     const params = createParams({ printable: element, scanStyles: false })
     Html.print(params, createFrame())
-    expect(params.printableElement.outerHTML).toBe('<section>Hello</section>')
+    expect(params.printableElement!.outerHTML).toBe('<section>Hello</section>')
   })
 
   it('skips ignored elements at any depth', () => {
     document.body.innerHTML = '<div id="test"><p id="a">A</p><div><p id="b">B</p><p>C</p></div></div>'
     const params = createParams({ printable: 'test', scanStyles: false, ignoreElements: ['a', 'b'] })
     Html.print(params, createFrame())
-    expect(params.printableElement.innerHTML).toBe('<div><p>C</p></div>')
+    expect(params.printableElement!.innerHTML).toBe('<div><p>C</p></div>')
   })
 
   it('copies the selected option', () => {
     document.body.innerHTML = '<div id="test"><select><option value="1">1</option><option value="2">2</option></select>'
-    document.querySelector('select').value = '2'
+    document.querySelector('select')!.value = '2'
     const params = createParams({ printable: 'test', scanStyles: false })
     Html.print(params, createFrame())
-    expect(params.printableElement.querySelector('select').value).toBe('2')
+    expect(params.printableElement!.querySelector('select')!.value).toBe('2')
   })
 
   it('inlines computed styles when scanStyles is on', () => {
     document.body.innerHTML = '<div id="test" style="display: flex"></div>'
     const params = createParams({ printable: 'test' })
     Html.print(params, createFrame())
-    const style = params.printableElement.getAttribute('style')
+    const style = params.printableElement!.getAttribute('style')
     expect(style).toContain('display:flex;')
     expect(style).toContain('max-width: 800px !important; font-size: 12pt !important;')
   })
@@ -72,6 +73,6 @@ describe('Html', () => {
     document.body.innerHTML = '<div id="test"><p>Body</p></div>'
     const params = createParams({ printable: 'test', scanStyles: false, header: 'Top', footer: 'Bottom' })
     Html.print(params, createFrame())
-    expect(params.printableElement.textContent).toBe('TopBodyBottom')
+    expect(params.printableElement!.textContent).toBe('TopBodyBottom')
   })
 })

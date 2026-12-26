@@ -17,14 +17,14 @@ describe('Modal', () => {
 
   it('shows the message and closes again', () => {
     Modal.show(createParams({ modalMessage: 'Please wait' }))
-    expect(document.getElementById('printJS-Modal').textContent).toBe('Please wait')
+    expect(document.getElementById('printJS-Modal')!.textContent).toBe('Please wait')
     Modal.close()
     expect(document.getElementById('printJS-Modal')).toBeNull()
   })
 
   it('closes with the close button', () => {
     Modal.show(createParams())
-    document.getElementById('printClose').click()
+    document.getElementById('printClose')!.click()
     expect(document.getElementById('printJS-Modal')).toBeNull()
   })
 

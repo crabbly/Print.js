@@ -6,7 +6,6 @@
     "module": "Preserve",
     "moduleResolution": "bundler",
     "moduleDetection": "force",
-    "allowJs": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
     "strict": true,

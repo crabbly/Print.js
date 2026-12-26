@@ -1,19 +1,20 @@
-import { afterEach, beforeEach, describe, expect, it, jest, mock } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, it, jest, type Mock, mock } from 'bun:test'
+import type { PrintParams } from '../../src/js/params'
 import Print from '../../src/js/print'
 import { createFrame, createParams } from './helpers'
 
 describe('Print', () => {
-  let printDocument
-  let print
+  let printDocument: Document
+  let print: Mock<() => void>
 
   // Sends the job and waits for the frame to load
-  const send = async (overrides) => {
+  const send = async (overrides?: Partial<PrintParams>) => {
     const frame = createFrame()
     const params = createParams({ printableElement: document.createElement('main'), ...overrides })
     Print.send(params, frame)
     expect(document.getElementById('printJS')).toBe(frame)
-    frame.contentWindow.print = print
-    printDocument = frame.contentWindow.document
+    frame.contentWindow!.print = print
+    printDocument = frame.contentWindow!.document
     await new Promise((resolve) => frame.addEventListener('load', resolve))
     return params
   }
@@ -34,7 +35,7 @@ describe('Print', () => {
 
   it('adds the printable element to the frame and prints after a second', async () => {
     const params = await send()
-    expect(params.printableElement.parentNode).toBe(printDocument.body)
+    expect(params.printableElement!.parentNode).toBe(printDocument.body)
     jest.advanceTimersByTime(999)
     expect(print).not.toHaveBeenCalled()
     jest.advanceTimersByTime(1)
@@ -43,7 +44,7 @@ describe('Print', () => {
 
   it('adds the custom style to the frame', async () => {
     await send({ style: 'p { color: red }' })
-    expect(printDocument.head.querySelector('style').innerHTML).toBe('p { color: red }')
+    expect(printDocument.head.querySelector('style')!.innerHTML).toBe('p { color: red }')
   })
 
   it('prints a pdf without touching the frame document', async () => {

@@ -1,38 +1,48 @@
-import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, it, type Mock, mock, spyOn } from 'bun:test'
+import type { PrintModule, PrintParams } from '../../src/js/params'
 import Pdf from '../../src/js/pdf'
 import Print from '../../src/js/print'
 import { createFrame, createParams } from './helpers'
 
 describe('Pdf', () => {
   const { XMLHttpRequest } = window
-  let send
-  let requests
-  let blobs
+  class FakeRequest {
+    listeners: Record<string, () => void> = {}
+    send = mock()
+    method = ''
+    url = ''
+    responseType = ''
+    response: unknown
+    status = 0
+    statusText = ''
+
+    constructor() {
+      requests.push(this)
+    }
+
+    addEventListener(name: string, listener: () => void) {
+      this.listeners[name] = listener
+    }
+
+    open(method: string, url: string) {
+      this.method = method
+      this.url = url
+    }
+  }
+
+  let send: Mock<PrintModule['print']>
+  let requests: FakeRequest[]
+  let blobs: Blob[]
 
   beforeEach(() => {
     requests = []
     blobs = []
     send = spyOn(Print, 'send').mockImplementation(() => {})
     spyOn(window.URL, 'createObjectURL').mockImplementation((blob) => {
-      blobs.push(blob)
+      blobs.push(blob as Blob)
       return 'blob:test'
     })
-    window.XMLHttpRequest = class {
-      constructor() {
-        this.listeners = {}
-        this.send = mock()
-        requests.push(this)
-      }
-
-      addEventListener(name, listener) {
-        this.listeners[name] = listener
-      }
-
-      open(method, url) {
-        this.method = method
-        this.url = url
-      }
-    }
+    window.XMLHttpRequest = FakeRequest as unknown as typeof XMLHttpRequest
   })
 
   afterEach(() => {
@@ -50,8 +60,8 @@ describe('Pdf', () => {
         const params = createParams({ printable: prefix + btoa('%PDF-1.3'), type: 'pdf', base64: true })
         const frame = createFrame()
         Pdf.print(params, frame)
-        expect(blobs[0].type).toBe('application/pdf')
-        expect(await blobs[0].text()).toBe('%PDF-1.3')
+        expect(blobs[0]!.type).toBe('application/pdf')
+        expect(await blobs[0]!.text()).toBe('%PDF-1.3')
         expect(frame.getAttribute('src')).toBe('blob:test')
         expect(send).toHaveBeenCalledWith(params, frame)
         expect(requests.length).toBe(0)
@@ -60,11 +70,11 @@ describe('Pdf', () => {
   })
 
   describe('url', () => {
-    const print = (overrides) => {
+    const print = (overrides?: Partial<PrintParams>) => {
       const params = createParams({ type: 'pdf', printable: '/test.pdf', ...overrides })
       const frame = createFrame()
       Pdf.print(params, frame)
-      return { params, frame, request: requests[0] }
+      return { params, frame, request: requests[0]! }
     }
 
     for (const [printable, url] of [
@@ -73,7 +83,7 @@ describe('Pdf', () => {
       ['https://example.com/test.pdf', 'https://example.com/test.pdf'],
       ['//example.com/test.pdf', '//example.com/test.pdf'],
       ['blob:http://localhost/1', 'blob:http://localhost/1']
-    ]) {
+    ] as const) {
       it(`requests ${url} for ${printable}`, () => {
         const { request } = print({ printable })
         expect(request.method).toBe('GET')
@@ -87,8 +97,8 @@ describe('Pdf', () => {
       const { params, frame, request } = print()
       request.status = 200
       request.response = new TextEncoder().encode('%PDF-1.3').buffer
-      request.listeners.load()
-      expect(await blobs[0].text()).toBe('%PDF-1.3')
+      request.listeners.load!()
+      expect(await blobs[0]!.text()).toBe('%PDF-1.3')
       expect(send).toHaveBeenCalledWith(params, frame)
     })
 
@@ -97,7 +107,7 @@ describe('Pdf', () => {
       const { request } = print({ onError })
       request.status = 404
       request.statusText = 'Not Found'
-      request.listeners.load()
+      request.listeners.load!()
       expect(onError).toHaveBeenCalledWith('Not Found', request)
       expect(send).not.toHaveBeenCalled()
     })
@@ -106,7 +116,7 @@ describe('Pdf', () => {
       const onError = mock()
       const { request } = print({ onError })
       request.statusText = ''
-      request.listeners.error()
+      request.listeners.error!()
       expect(onError).toHaveBeenCalledWith('', request)
       expect(send).not.toHaveBeenCalled()
     })

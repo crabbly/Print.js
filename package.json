@@ -2,7 +2,7 @@
   "name": "print-js",
   "homepage": "http://printjs.crabbly.com",
   "description": "A tiny javascript library to help printing from the web.",
-  "version": "1.6.0",
+  "version": "2.0.0",
   "main": "dist/print.js",
   "module": "dist/print.mjs",
   "types": "dist/print.d.ts",

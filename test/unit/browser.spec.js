@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'bun:test'
 import Browser from '../../src/js/browser'
 
 describe('Browser', () => {

@@ -1,7 +1,7 @@
 .idea/
 node_modules/
 dist/
-yarn.lock
 coverage/
 .vscode
 package-lock.json
+yarn.lock

@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'bun:test'
 import { addWrapper, capitalizePrint, isRawHTML } from '../../src/js/functions'
 
 describe('addWrapper()', () => {

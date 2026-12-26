@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'bun:test'
 import Print from '../../src/js/print'
 
 describe('Print', () => {

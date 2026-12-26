@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'bun:test'
 import Init from '../../src/js/init'
 
 describe('Init Module', () => {

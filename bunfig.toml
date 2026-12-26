@@ -1,0 +1,4 @@
+[test]
+environment = "happy-dom"
+coverageReporter = ["text", "lcov"]
+coverageDir = "coverage"

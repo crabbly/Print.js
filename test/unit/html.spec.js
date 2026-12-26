@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'bun:test'
 import Html from '../../src/js/html'
 
 describe('Html', () => {

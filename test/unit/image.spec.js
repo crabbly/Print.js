@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'bun:test'
 import Image from '../../src/js/image'
 
 describe('Image', () => {

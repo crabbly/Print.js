@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'bun:test'
 import Modal from '../../src/js/modal'
 
 describe('Modal', () => {

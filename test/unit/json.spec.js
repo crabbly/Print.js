@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'bun:test'
 import Json from '../../src/js/json'
 
 describe('Json', () => {

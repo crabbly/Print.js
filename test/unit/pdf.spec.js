@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'bun:test'
 import Pdf from '../../src/js/pdf'
 
 describe('Pdf', () => {

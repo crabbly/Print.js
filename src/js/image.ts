@@ -1,6 +1,6 @@
-import type { PrintModule } from '../types'
 import Browser from './browser'
 import { addFooter, addHeader } from './functions'
+import type { PrintModule } from './params'
 import Print from './print'
 
 const Image: PrintModule = {

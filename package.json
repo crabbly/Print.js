@@ -5,15 +5,23 @@
   "version": "1.6.0",
   "main": "dist/print.js",
   "module": "dist/print.mjs",
-  "types": "src/index.d.ts",
+  "types": "dist/print.d.ts",
   "style": "dist/print.css",
   "exports": {
     ".": {
-      "types": "./src/index.d.ts",
-      "import": "./dist/print.mjs",
+      "import": {
+        "types": "./dist/print.d.mts",
+        "default": "./dist/print.mjs"
+      },
+      "default": {
+        "types": "./dist/print.d.ts",
+        "default": "./dist/print.js"
+      }
+    },
+    "./dist/print": {
+      "types": "./dist/print.d.ts",
       "default": "./dist/print.js"
     },
-    "./dist/print": "./dist/print.js",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },

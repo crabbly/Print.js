@@ -1,6 +1,6 @@
-import type { PrintParams } from '../types'
 import Browser from './browser'
 import Modal from './modal'
+import type { PrintParams } from './params'
 
 export function addWrapper(htmlData: string, params: Pick<PrintParams, 'font' | 'font_size'>): string {
   const bodyStyle = `font-family:${params.font} !important; font-size: ${params.font_size} !important; width:100%;`

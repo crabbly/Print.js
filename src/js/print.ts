@@ -1,6 +1,6 @@
-import type { PrintModule, PrintParams } from '../types'
 import Browser from './browser'
 import { cleanUp } from './functions'
+import type { PrintModule, PrintParams } from './params'
 
 const Print = {
   send: (params: PrintParams, printFrame: HTMLIFrameElement): void => {

@@ -1,5 +1,5 @@
-import type { PrintModule, PrintParams } from '../types'
 import { cleanUp } from './functions'
+import type { PrintModule, PrintParams } from './params'
 import Print from './print'
 
 const Pdf: PrintModule = {

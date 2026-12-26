@@ -1,5 +1,5 @@
-import type { PrintModule } from '../types'
 import { addFooter, addHeader } from './functions'
+import type { PrintModule } from './params'
 import Print from './print'
 
 const RawHtml: PrintModule = {

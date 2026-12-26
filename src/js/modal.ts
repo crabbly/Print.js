@@ -1,4 +1,4 @@
-import type { PrintParams } from '../types'
+import type { PrintParams } from './params'
 
 const Modal = {
   show(params: Pick<PrintParams, 'modalMessage'>): void {

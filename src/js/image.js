@@ -14,7 +14,7 @@ export default {
     params.printableElement = document.createElement('div')
 
     // Create all image elements and append them to the printable container
-    params.printable.forEach(src => {
+    params.printable.forEach((src) => {
       // Create the image element
       const img = document.createElement('img')
       img.setAttribute('style', params.imageStyle)

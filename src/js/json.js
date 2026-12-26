@@ -19,11 +19,14 @@ export default {
     }
 
     // We will format the property objects to keep the JSON api compatible with older releases
-    params.properties = params.properties.map(property => {
+    params.properties = params.properties.map((property) => {
       return {
         field: typeof property === 'object' ? property.field : property,
         displayName: typeof property === 'object' ? property.displayName : property,
-        columnSize: typeof property === 'object' && property.columnSize ? property.columnSize + ';' : 100 / params.properties.length + '%;'
+        columnSize:
+          typeof property === 'object' && property.columnSize
+            ? property.columnSize + ';'
+            : 100 / params.properties.length + '%;'
       }
     })
 
@@ -48,7 +51,7 @@ export default {
   }
 }
 
-function jsonToHTML (params) {
+function jsonToHTML(params) {
   // Get the row and column data
   const data = params.printable
   const properties = params.properties
@@ -66,7 +69,14 @@ function jsonToHTML (params) {
 
   // Add the table header columns
   for (let a = 0; a < properties.length; a++) {
-    htmlData += '<th style="width:' + properties[a].columnSize + ';' + params.gridHeaderStyle + '">' + capitalizePrint(properties[a].displayName) + '</th>'
+    htmlData +=
+      '<th style="width:' +
+      properties[a].columnSize +
+      ';' +
+      params.gridHeaderStyle +
+      '">' +
+      capitalizePrint(properties[a].displayName) +
+      '</th>'
   }
 
   // Add the closing tag for the table header row

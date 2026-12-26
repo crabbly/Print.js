@@ -11,7 +11,7 @@ import Json from './json'
 const printTypes = ['pdf', 'html', 'image', 'json', 'raw-html']
 
 export default {
-  init () {
+  init() {
     const params = {
       printable: null,
       fallbackPrintable: null,
@@ -25,7 +25,9 @@ export default {
       gridHeaderStyle: 'font-weight: bold; padding: 5px; border: 1px solid #dddddd;',
       gridStyle: 'border: 1px solid lightgray; margin-bottom: -1px;',
       showModal: false,
-      onError: (error) => { throw error },
+      onError: (error) => {
+        throw error
+      },
       onLoadingStart: null,
       onLoadingEnd: null,
       onPrintDialogClose: () => {},
@@ -68,8 +70,11 @@ export default {
         break
       case 'object':
         params.printable = args.printable
-        params.fallbackPrintable = typeof args.fallbackPrintable !== 'undefined' ? args.fallbackPrintable : params.printable
-        params.fallbackPrintable = params.base64 ? `data:application/pdf;base64,${params.fallbackPrintable}` : params.fallbackPrintable
+        params.fallbackPrintable =
+          typeof args.fallbackPrintable !== 'undefined' ? args.fallbackPrintable : params.printable
+        params.fallbackPrintable = params.base64
+          ? `data:application/pdf;base64,${params.fallbackPrintable}`
+          : params.fallbackPrintable
         for (var k in params) {
           if (k === 'printable' || k === 'fallbackPrintable') continue
 
@@ -106,7 +111,10 @@ export default {
       // Set the iframe to be is visible on the page (guaranteed by fixed position) but hidden using opacity 0, because
       // this works in Firefox. The height needs to be sufficient for some part of the document other than the PDF
       // viewer's toolbar to be visible in the page
-      printFrame.setAttribute('style', 'width: 1px; height: 100px; position: fixed; left: 0; top: 0; opacity: 0; border-width: 0; margin: 0; padding: 0')
+      printFrame.setAttribute(
+        'style',
+        'width: 1px; height: 100px; position: fixed; left: 0; top: 0; opacity: 0; border-width: 0; margin: 0; padding: 0'
+      )
     } else {
       // Hide the iframe in other browsers
       printFrame.setAttribute('style', 'visibility: hidden; height: 0; width: 0; position: absolute; border: 0')
@@ -125,7 +133,7 @@ export default {
         if (!Array.isArray(params.css)) params.css = [params.css]
 
         // Create link tags for each css file
-        params.css.forEach(file => {
+        params.css.forEach((file) => {
           printFrame.srcdoc += '<link rel="stylesheet" href="' + file + '">'
         })
       }
@@ -139,7 +147,7 @@ export default {
         // Check browser support for pdf and if not supported we will just open the pdf file instead
         if (Browser.isIE()) {
           try {
-            console.info('Print.js doesn\'t support PDF printing in Internet Explorer.')
+            console.info("Print.js doesn't support PDF printing in Internet Explorer.")
             const win = window.open(params.fallbackPrintable, '_blank')
             win.focus()
             params.onIncompatibleBrowser()

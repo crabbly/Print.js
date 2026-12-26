@@ -15,7 +15,7 @@ describe('Browser', () => {
       'Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:25.0) Gecko/20100101 Firefox/29.0',
       'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36'
     ]
-    const majorVersions = userAgents.map(userAgent => Browser.getFirefoxMajorVersion(userAgent))
+    const majorVersions = userAgents.map((userAgent) => Browser.getFirefoxMajorVersion(userAgent))
     expect(majorVersions).toEqual([110, 29, undefined])
   })
 

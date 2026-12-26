@@ -22,7 +22,7 @@ const Print = {
       }
 
       // Get iframe element document
-      let printDocument = (iframeElement.contentWindow || iframeElement.contentDocument)
+      let printDocument = iframeElement.contentWindow || iframeElement.contentDocument
       if (printDocument.document) printDocument = printDocument.document
 
       // Append printable element to the iframe body
@@ -50,7 +50,7 @@ const Print = {
   }
 }
 
-function performPrint (iframeElement, params) {
+function performPrint(iframeElement, params) {
   try {
     iframeElement.focus()
 
@@ -58,16 +58,16 @@ function performPrint (iframeElement, params) {
     if (Browser.isEdge() || Browser.isIE()) {
       try {
         iframeElement.contentWindow.document.execCommand('print', false, null)
-      } catch (e) {
-        setTimeout(function(){
+      } catch {
+        setTimeout(function () {
           iframeElement.contentWindow.print()
-        },1000)
+        }, 1000)
       }
     } else {
       // Other browsers
-      setTimeout(function(){
+      setTimeout(function () {
         iframeElement.contentWindow.print()
-      },1000)
+      }, 1000)
     }
   } catch (error) {
     params.onError(error)
@@ -82,8 +82,8 @@ function performPrint (iframeElement, params) {
   }
 }
 
-function loadIframeImages (images) {
-  const promises = images.map(image => {
+function loadIframeImages(images) {
+  const promises = images.map((image) => {
     if (image.src && image.src !== window.location.href) {
       return loadIframeImage(image)
     }
@@ -92,8 +92,8 @@ function loadIframeImages (images) {
   return Promise.all(promises)
 }
 
-function loadIframeImage (image) {
-  return new Promise(resolve => {
+function loadIframeImage(image) {
+  return new Promise((resolve) => {
     const pollImage = () => {
       !image || typeof image.naturalWidth === 'undefined' || image.naturalWidth === 0 || !image.complete
         ? setTimeout(pollImage, 500)

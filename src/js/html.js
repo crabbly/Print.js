@@ -30,7 +30,7 @@ export default {
   }
 }
 
-function cloneElement (element, params) {
+function cloneElement(element, params) {
   // Clone the main node (if not already inside the recursion process)
   const clone = element.cloneNode()
 
@@ -69,7 +69,7 @@ function cloneElement (element, params) {
   return clone
 }
 
-function isHtmlElement (printable) {
+function isHtmlElement(printable) {
   // Check if element is instance of HTMLElement or has nodeType === 1 (for elements in iframe)
   return typeof printable === 'object' && printable && (printable instanceof HTMLElement || printable.nodeType === 1)
 }

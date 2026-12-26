@@ -8,7 +8,7 @@ const Browser = {
     const firefoxVersionRegex = /firefox\/(\S+)/
     const match = userAgent.toLowerCase().match(firefoxVersionRegex)
     if (match) {
-      return match[1].split('.').map(x => parseInt(x))[0]
+      return match[1].split('.').map((x) => parseInt(x))[0]
     }
   },
   // Internet Explorer 6-11
@@ -25,8 +25,10 @@ const Browser = {
   },
   // At least Safari 3+: "[object HTMLElementConstructor]"
   isSafari: () => {
-    return Object.prototype.toString.call(window.HTMLElement).indexOf('Constructor') > 0 ||
-        navigator.userAgent.toLowerCase().indexOf('safari') !== -1
+    return (
+      Object.prototype.toString.call(window.HTMLElement).indexOf('Constructor') > 0 ||
+      navigator.userAgent.toLowerCase().indexOf('safari') !== -1
+    )
   },
   // IOS Chrome
   isIOSChrome: () => {

@@ -17,31 +17,22 @@
     "happy-dom": "21.0.4",
     "mini-css-extract-plugin": "0.11.0",
     "optimize-css-assets-webpack-plugin": "5.0.4",
-    "standard": "14.3.4",
     "terser-webpack-plugin": "4.1.0",
     "webpack": "4.44.1",
     "webpack-cli": "3.3.12",
     "webpack-dev-server": "3.11.0"
   },
   "scripts": {
-    "test": "standard && bun test",
+    "test": "bun test",
     "dev": "webpack --mode development --progress --hide-modules --devtool source-map",
     "watch": "webpack --mode development --watch --progress --hide-modules",
     "production": "webpack --mode production --progress --hide-modules",
     "coverage": "bun test --coverage",
     "start": "webpack-dev-server --public http://localhost:8080/test/manual --open",
-    "standard:fix": "standard --fix"
+    "lint": "bun lint && bun fmt --check",
+    "format": "bun lint --fix && bun fmt"
   },
   "author": "Rodrigo Vieira <rodrigo@crabbly.com>",
-  "standard": {
-    "ignore": [
-      "/dist/print.js"
-    ],
-    "env": {
-      "browser": true,
-      "jasmine": true
-    }
-  },
   "keywords": [
     "printjs",
     "print.js",

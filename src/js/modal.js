@@ -1,19 +1,20 @@
 const Modal = {
-  show (params) {
+  show(params) {
     // Build modal
-    const modalStyle = 'font-family:sans-serif; ' +
-        'display:table; ' +
-        'text-align:center; ' +
-        'font-weight:300; ' +
-        'font-size:30px; ' +
-        'left:0; top:0;' +
-        'position:fixed; ' +
-        'z-index: 9990;' +
-        'color: #0460B5; ' +
-        'width: 100%; ' +
-        'height: 100%; ' +
-        'background-color:rgba(255,255,255,.9);' +
-        'transition: opacity .3s ease;'
+    const modalStyle =
+      'font-family:sans-serif; ' +
+      'display:table; ' +
+      'text-align:center; ' +
+      'font-weight:300; ' +
+      'font-size:30px; ' +
+      'left:0; top:0;' +
+      'position:fixed; ' +
+      'z-index: 9990;' +
+      'color: #0460B5; ' +
+      'width: 100%; ' +
+      'height: 100%; ' +
+      'background-color:rgba(255,255,255,.9);' +
+      'transition: opacity .3s ease;'
 
     // Create wrapper
     const printModal = document.createElement('div')
@@ -50,7 +51,7 @@ const Modal = {
       Modal.close()
     })
   },
-  close () {
+  close() {
     const printModal = document.getElementById('printJS-Modal')
 
     if (printModal) {

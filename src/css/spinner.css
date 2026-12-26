@@ -10,7 +10,8 @@
   animation: spin 0.75s infinite linear;
 }
 
-.printSpinner::before, .printSpinner::after {
+.printSpinner::before,
+.printSpinner::after {
   left: -2px;
   top: -2px;
   display: none;
@@ -22,7 +23,9 @@
   border-radius: inherit;
 }
 
-.printSpinner, .printSpinner::before, .printSpinner::after {
+.printSpinner,
+.printSpinner::before,
+.printSpinner::after {
   display: inline-block;
   border-color: transparent;
   border-top-color: hsl(209, 96%, 36%);

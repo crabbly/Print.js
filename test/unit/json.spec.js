@@ -62,6 +62,12 @@ describe('Json', () => {
     expect(texts(params, 'td')).toEqual(['Ann', 'Oslo', 'Bob', 'Rome'])
   })
 
+  it('prints the primitive value of objects', () => {
+    const params = jsonParams({ printable: [{ name: { valueOf: () => 42, toString: () => 'text' } }] })
+    Json.print(params, createFrame())
+    expect(texts(params, 'td')).toEqual(['42'])
+  })
+
   it('splits the width evenly unless a column size is given', () => {
     const params = jsonParams({ properties: ['name', { field: 'name', displayName: 'n', columnSize: '10%' }] })
     Json.print(params, createFrame())

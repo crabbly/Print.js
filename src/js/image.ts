@@ -1,20 +1,20 @@
-import { addHeader, addFooter } from './functions'
-import Print from './print'
+import type { PrintModule } from '../types'
 import Browser from './browser'
+import { addFooter, addHeader } from './functions'
+import Print from './print'
 
-export default {
+const Image: PrintModule = {
   print: (params, printFrame) => {
     // Check if we are printing one image or multiple images
-    if (params.printable.constructor !== Array) {
-      // Create array with one image
-      params.printable = [params.printable]
-    }
+    const sources: string[] = Array.isArray(params.printable) ? params.printable : [params.printable]
+    params.printable = sources
 
     // Create printable element (container)
-    params.printableElement = document.createElement('div')
+    const container = document.createElement('div')
+    params.printableElement = container
 
     // Create all image elements and append them to the printable container
-    params.printable.forEach((src) => {
+    sources.forEach((src) => {
       // Create the image element
       const img = document.createElement('img')
       img.setAttribute('style', params.imageStyle)
@@ -36,18 +36,18 @@ export default {
       imageWrapper.appendChild(img)
 
       // Append wrapper to the printable element
-      params.printableElement.appendChild(imageWrapper)
+      container.appendChild(imageWrapper)
     })
 
     // Check if we are adding a print header
-    if (params.header) addHeader(params.printableElement, params)
+    if (params.header) addHeader(container, params)
 
     // Check if we are adding a print footer
-    if (params.footer) {
-      addFooter(params.printableElement, params)
-    }
+    if (params.footer) addFooter(container, params)
 
     // Print image
     Print.send(params, printFrame)
   }
 }
+
+export default Image

@@ -88,6 +88,16 @@ describe('collectStyles()', () => {
     expect(style).toBe('display:flex;max-width: 800px !important; font-size: 12pt !important;')
   })
 
+  it('collects styles whose name contains a target', () => {
+    element.setAttribute('style', 'display: flex; color: red; border-top-color: blue; text-decoration-color: green')
+    for (const targetStyles of ['border', ['border']]) {
+      const style = collectStyles(element, createParams({ targetStyle: [], targetStyles }))
+      expect(style).toContain('border-top-color:blue;')
+      expect(style).not.toContain('text-decoration')
+      expect(style).not.toContain('display:')
+    }
+  })
+
   it('collects every style with a wildcard', () => {
     for (const targetStyles of ['*', ['*']]) {
       const style = collectStyles(element, createParams({ targetStyle: [], targetStyles }))

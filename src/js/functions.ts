@@ -7,12 +7,18 @@ export function addWrapper(htmlData: string, params: Pick<PrintParams, 'font' | 
   return `<div style="${bodyStyle}">${htmlData}</div>`
 }
 
+// Options that take a list also accept a single value
+export function toArray(value: string | string[]): string[] {
+  return Array.isArray(value) ? value : [value]
+}
+
 export function capitalizePrint(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
 export function collectStyles(element: Element, params: PrintParams): string {
   const win = document.defaultView || window
+  const targetStyles = toArray(params.targetStyles)
 
   // String variable to hold styling for each element
   let elementStyle = ''
@@ -21,9 +27,12 @@ export function collectStyles(element: Element, params: PrintParams): string {
   const styles = win.getComputedStyle(element, '')
 
   for (const name of Array.from(styles)) {
-    // Check if style should be processed.
-    // Note: of the target styles only the '*' wildcard has an effect. Partial names such as 'border' never matched.
-    if (params.targetStyles.includes('*') || params.targetStyle.includes(name)) {
+    // Check if style should be processed. Target styles match every name that contains them.
+    if (
+      targetStyles.includes('*') ||
+      params.targetStyle.includes(name) ||
+      targetStyles.some((target) => name.includes(target))
+    ) {
       const value = styles.getPropertyValue(name)
       if (value) elementStyle += `${name}:${value};`
     }
